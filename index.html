@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleHub — Modern Clothing Store</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- إضافة أيقونات للرسائل -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">StyleHub</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+        <!-- زر تسجيل الدخول / التسجيل -->
+        <li><button id="auth-btn" class="btn btn-auth">Login / Register</button></li>
+      </ul>
+    </nav>
+    <!-- نموذج تسجيل الدخول / التسجيل (مخفي افتراضيًا) -->
+    <div id="auth-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Authentication</h2>
+        <ul class="auth-tabs">
+          <li class="active" data-tab="login">Login</li>
+          <li data-tab="register">Register</li>
+        </ul>
+        <form id="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password
+              <small>(Upper, lower, numbers, symbols)</small>
+            </label>
+            <input type="password" id="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':\"\\|,.<>\/?]).{8,}" title="At least 8 chars: upper, lower, digit, symbol" required />
+          </div>
+          <button type="submit" class="btn btn-full">Submit</button>
+        </form>
+        <p class="auth-msg" id="auth-msg"></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>New Season, New Style</h2>
+      <p>Discover our latest clothing collection</p>
+      <a href="#shop" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <section id="shop" class="products">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="product-grid" id="product-grid">
+      <!-- المنتجات تُضاف عبر جافاسكريبت -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>About StyleHub</h2>
+    <p>We bring you the latest fashion trends at affordable prices. Quality clothing, fast shipping, and great customer service.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 StyleHub. All rights reserved.</p>
+  </footer>
+
+  <!-- مربع إشعار النجاح (مخفي) -->
+  <div id="success-toast" class="toast hidden">
+    <i class="fas fa-check-circle success-icon"></i>
+    <p id="toast-msg"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
